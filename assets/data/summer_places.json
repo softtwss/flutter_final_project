@@ -1,0 +1,290 @@
+[
+  {
+    "title": "Flores Island (Azores)",
+    "country": "Portugal",
+    "category": "Lost Islands",
+    "description": "Green valleys, waterfalls and Atlantic cliffs."
+  },
+  {
+    "title": "Raja Ampat Islands",
+    "country": "Indonesia",
+    "category": "Lost Islands",
+    "description": "Turquoise lagoons surrounded by tropical islands."
+  },
+  {
+    "title": "Socotra",
+    "country": "Yemen",
+    "category": "Lost Islands",
+    "description": "An isolated island with extraordinary dragon blood trees."
+  },
+  {
+    "title": "Palawan",
+    "country": "Philippines",
+    "category": "Lost Islands",
+    "description": "Hidden lagoons and limestone cliffs."
+  },
+  {
+    "title": "Nusa Penida",
+    "country": "Indonesia",
+    "category": "Lost Islands",
+    "description": "Wild beaches and dramatic coastal landscapes."
+  },
+  {
+    "title": "Lord Howe Island",
+    "country": "Australia",
+    "category": "Lost Islands",
+    "description": "A remote island with mountains and coral reefs."
+  },
+  {
+    "title": "Isle of Skye",
+    "country": "Scotland",
+    "category": "Lost Islands",
+    "description": "Mysterious mountains and rugged coastlines."
+  },
+  {
+    "title": "Lofoten",
+    "country": "Norway",
+    "category": "Lost Islands",
+    "description": "Green mountains rising above the Arctic sea."
+  },
+  {
+    "title": "Cala Goloritzé",
+    "country": "Italy",
+    "category": "Secret Shores",
+    "description": "Crystal-clear Mediterranean waters beneath limestone cliffs."
+  },
+  {
+    "title": "Giola",
+    "country": "Greece",
+    "category": "Secret Shores",
+    "description": "A natural rock pool beside the Aegean Sea."
+  },
+  {
+    "title": "Navagio Beach",
+    "country": "Greece",
+    "category": "Secret Shores",
+    "description": "A secluded beach surrounded by towering cliffs."
+  },
+  {
+    "title": "Praia da Marinha",
+    "country": "Portugal",
+    "category": "Secret Shores",
+    "description": "Golden cliffs and natural sea arches."
+  },
+  {
+    "title": "Anse Source d'Argent",
+    "country": "Seychelles",
+    "category": "Secret Shores",
+    "description": "Granite rocks and beautiful tropical waters."
+  },
+  {
+    "title": "Kelingking Beach",
+    "country": "Indonesia",
+    "category": "Secret Shores",
+    "description": "A spectacular cliff above turquoise waters."
+  },
+  {
+    "title": "Pink Beach (Komodo)",
+    "country": "Indonesia",
+    "category": "Secret Shores",
+    "description": "A beach with naturally pink sand."
+  },
+  {
+    "title": "Benagil Cave",
+    "country": "Portugal",
+    "category": "Secret Shores",
+    "description": "A sea cave illuminated by natural sunlight."
+  },
+  {
+    "title": "Laurisilva of Madeira",
+    "country": "Portugal",
+    "category": "Enchanted Forests",
+    "description": "An ancient evergreen forest."
+  },
+  {
+    "title": "Lake Kaindy",
+    "country": "Kazakhstan",
+    "category": "Enchanted Forests",
+    "description": "A mysterious submerged forest in the mountains."
+  },
+  {
+    "title": "Hallerbos",
+    "country": "Belgium",
+    "category": "Enchanted Forests",
+    "description": "A woodland famous for its spring bluebells."
+  },
+  {
+    "title": "Yakushima",
+    "country": "Japan",
+    "category": "Enchanted Forests",
+    "description": "Ancient cedar trees and moss-covered landscapes."
+  },
+  {
+    "title": "Daintree Rainforest",
+    "country": "Australia",
+    "category": "Enchanted Forests",
+    "description": "Tropical rainforest meeting the ocean."
+  },
+  {
+    "title": "Jiuzhaigou",
+    "country": "China",
+    "category": "Enchanted Forests",
+    "description": "Colorful lakes surrounded by mountain forests."
+  },
+  {
+    "title": "Crooked Forest",
+    "country": "Poland",
+    "category": "Enchanted Forests",
+    "description": "A mysterious grove of unusually curved trees."
+  },
+  {
+    "title": "Monteverde Cloud Forest Reserve",
+    "country": "Costa Rica",
+    "category": "Enchanted Forests",
+    "description": "A lush forest hidden among clouds."
+  },
+  {
+    "title": "Sete Cidades",
+    "country": "Portugal",
+    "category": "Wild Escapes",
+    "description": "Volcanic landscapes and beautiful crater lakes."
+  },
+  {
+    "title": "Plitvice Lakes National Park",
+    "country": "Croatia",
+    "category": "Wild Escapes",
+    "description": "Turquoise lakes connected by waterfalls."
+  },
+  {
+    "title": "Krka National Park",
+    "country": "Croatia",
+    "category": "Wild Escapes",
+    "description": "Green landscapes and cascading waterfalls."
+  },
+  {
+    "title": "Lake Bohinj",
+    "country": "Slovenia",
+    "category": "Wild Escapes",
+    "description": "A peaceful alpine lake surrounded by mountains."
+  },
+  {
+    "title": "Kolsai Lakes",
+    "country": "Kazakhstan",
+    "category": "Wild Escapes",
+    "description": "Mountain lakes surrounded by evergreen forests."
+  },
+  {
+    "title": "Tumpak Sewu",
+    "country": "Indonesia",
+    "category": "Wild Escapes",
+    "description": "A spectacular waterfall surrounded by tropical greenery."
+  },
+  {
+    "title": "Kuang Si Falls",
+    "country": "Laos",
+    "category": "Wild Escapes",
+    "description": "Turquoise pools hidden in a tropical forest."
+  },
+  {
+    "title": "Mount Roraima",
+    "country": "Venezuela",
+    "category": "Wild Escapes",
+    "description": "A mysterious tabletop mountain above the clouds."
+  },
+  {
+    "title": "Lake Hillier",
+    "country": "Australia",
+    "category": "Nature's Secrets",
+    "description": "A remarkable naturally pink lake."
+  },
+  {
+    "title": "Salar de Uyuni",
+    "country": "Bolivia",
+    "category": "Nature's Secrets",
+    "description": "A vast salt flat with mirror-like reflections."
+  },
+  {
+    "title": "Pamukkale",
+    "country": "Türkiye",
+    "category": "Nature's Secrets",
+    "description": "White mineral terraces and thermal waters."
+  },
+  {
+    "title": "Waitomo Glowworm Caves",
+    "country": "New Zealand",
+    "category": "Nature's Secrets",
+    "description": "Underground caves illuminated by glowworms."
+  },
+  {
+    "title": "Antelope Canyon",
+    "country": "USA",
+    "category": "Nature's Secrets",
+    "description": "Sculpted sandstone walls shaped by water."
+  },
+  {
+    "title": "Zhangye National Geopark",
+    "country": "China",
+    "category": "Nature's Secrets",
+    "description": "Mountains with colorful geological layers."
+  },
+  {
+    "title": "Ha Long Bay",
+    "country": "Vietnam",
+    "category": "Nature's Secrets",
+    "description": "Limestone islands rising from emerald waters."
+  },
+  {
+    "title": "Giant's Causeway",
+    "country": "Northern Ireland",
+    "category": "Nature's Secrets",
+    "description": "Natural columns of volcanic basalt."
+  },
+  {
+    "title": "Petra",
+    "country": "Jordan",
+    "category": "Forgotten Worlds",
+    "description": "An ancient city carved into sandstone cliffs."
+  },
+  {
+    "title": "Cappadocia",
+    "country": "Türkiye",
+    "category": "Forgotten Worlds",
+    "description": "Extraordinary rock formations and underground cities."
+  },
+  {
+    "title": "Ta Prohm",
+    "country": "Cambodia",
+    "category": "Forgotten Worlds",
+    "description": "Ancient temple ruins embraced by giant tree roots."
+  },
+  {
+    "title": "Sigiriya",
+    "country": "Sri Lanka",
+    "category": "Forgotten Worlds",
+    "description": "An ancient fortress above tropical forests."
+  },
+  {
+    "title": "Nan Madol",
+    "country": "Micronesia",
+    "category": "Forgotten Worlds",
+    "description": "Mysterious ruins built across artificial islets."
+  },
+  {
+    "title": "Banaue Rice Terraces",
+    "country": "Philippines",
+    "category": "Forgotten Worlds",
+    "description": "Historic terraces carved into green mountains."
+  },
+  {
+    "title": "My Son",
+    "country": "Vietnam",
+    "category": "Forgotten Worlds",
+    "description": "Ancient temples surrounded by green hills."
+  },
+  {
+    "title": "Meteora",
+    "country": "Greece",
+    "category": "Forgotten Worlds",
+    "description": "Historic monasteries standing above dramatic cliffs."
+  }
+]

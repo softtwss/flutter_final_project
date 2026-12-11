@@ -1,0 +1,5 @@
+{
+  "ENV": "production",
+  "USE_FAKES": false,
+  "COLLECTION_HOST": "6b1453ceaa93651fbc35ec2c.mockapi.io"
+}
