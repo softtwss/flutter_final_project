@@ -135,7 +135,35 @@ Personal collection operations require the configured backend in real API mode.
 
 ## Screenshots
 
-Screenshots will be added after final application verification.
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.03%20%281%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.03%20%282%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.03.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.04%20%281%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.04%20%282%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.04.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.05%20%281%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.05%20%282%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.05%20%283%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.05%20%284%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.05.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.06%20%281%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.06%20%282%29.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.17.06.jpeg" width="240">
+
+<img src="docs/screenshots/WhatsApp%20Image%202026-12-13%20at%2009.21.36.jpeg" width="240">
 
 ## Documentation
 
@@ -160,3 +188,9 @@ Assiya Kengesbay
 Kazakh-British Technical University
 
 Mobile Development — 2026
+
+
+## Releases
+
+- [v1.0.0 — Initial Release](https://github.com/softtwss/flutter_final_project/releases/tag/v1.0.0)
+- [v1.1.0 — Final Project](https://github.com/softtwss/flutter_final_project/releases/tag/v1.1.0)

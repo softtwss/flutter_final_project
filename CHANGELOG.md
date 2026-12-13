@@ -2,7 +2,7 @@
 
 All notable changes to Wonderwall are documented here.
 
-## [1.1.0] — Unreleased
+## [1.1.0] — 2026-12-13
 
 ### Added
 
@@ -26,7 +26,7 @@ All notable changes to Wonderwall are documented here.
 - Catalogue caching.
 - Release signing configuration.
 
-## [1.0.0] — Unreleased
+## [1.0.0] — 2026-12-13
 
 ### Added
 
