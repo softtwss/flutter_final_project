@@ -11,7 +11,7 @@ Lord Howe Island|Australia|Lost Islands|A remote island with mountains and coral
 Isle of Skye|Scotland|Lost Islands|Mysterious mountains and rugged coastlines.
 Lofoten|Norway|Lost Islands|Green mountains rising above the Arctic sea.
 Cala Goloritzé|Italy|Secret Shores|Crystal-clear Mediterranean waters beneath limestone cliffs.
-Giola|Greece|Secret Shores|A natural rock pool beside the Aegean Sea.
+Calanque d'En-Vau|France|Secret Shores|A hidden Mediterranean cove with turquoise waters, white limestone cliffs and fragrant pine forests.
 Navagio Beach|Greece|Secret Shores|A secluded beach surrounded by towering cliffs.
 Praia da Marinha|Portugal|Secret Shores|Golden cliffs and natural sea arches.
 Anse Source d'Argent|Seychelles|Secret Shores|Granite rocks and beautiful tropical waters.

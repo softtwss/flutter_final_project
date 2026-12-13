@@ -58,3 +58,17 @@ __pycache__/
 key.properties
 *.jks
 *.keystore
+
+# Private Android signing credentials
+**/key.properties
+**/*.jks
+**/*.keystore
+
+# Private local configuration
+/env/local.json
+/env/*.local.json
+.env
+.env.local
+*.jks
+*.keystore
+/android/key.properties

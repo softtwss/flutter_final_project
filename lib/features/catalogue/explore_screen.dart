@@ -1,3 +1,7 @@
+import '../discover/surprise_screen.dart';
+import '../discover/daily_escape.dart';
+import '../discover/discovery_selector.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,6 +24,10 @@ class ExploreScreen extends StatefulWidget {
 
 class _ExploreScreenState extends State<ExploreScreen> {
   final _search = TextEditingController();
+
+  final _selector = DiscoverySelector();
+  int? _lastSurpriseId;
+
   Timer? _debounce;
 
   @override
@@ -41,6 +49,34 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   void _openPlace(Place place) {
     Navigator.pushNamed(context, AppRoutes.details, arguments: place);
+  }
+
+  void _surprise(CatalogueModel model) {
+    final place = _selector.surprise(model.items, excludeId: _lastSurpriseId);
+
+    if (place == null) return;
+
+    _lastSurpriseId = place.id;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            SurpriseScreen(places: model.items, initialPlace: place),
+      ),
+    );
+  }
+
+  Widget _dailyEscape(CatalogueModel model) {
+    final place = _selector.daily(model.items, DateTime.now());
+
+    if (place == null) {
+      return const SizedBox.shrink();
+    }
+
+    return DailyEscape(
+      place: place,
+      onOpen: () => _openPlace(place),
+      onSurprise: () => _surprise(model),
+    );
   }
 
   @override
@@ -164,11 +200,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
         if (model.fromCache)
           const Padding(
             padding: EdgeInsets.only(top: 12),
-            child: Text('Offline • Showing saved places'),
+            child: Text('Showing previously saved places'),
           ),
         if (featured != null && model.query.isEmpty) ...[
           const SizedBox(height: 22),
           SummerBanner(place: featured, onTap: () => _openPlace(featured)),
+          const SizedBox(height: 24),
+          _dailyEscape(model),
+
+          const SizedBox(height: 24),
         ],
       ],
     );

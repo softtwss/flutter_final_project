@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -35,6 +34,11 @@ import 'features/profile/settings_model.dart';
 import 'features/profile/settings_screen.dart';
 import 'features/profile/about_screen.dart';
 
+import 'features/passport/passport_screen.dart';
+import 'features/journal/journal_screen.dart';
+import 'features/insights/insights_screen.dart';
+import 'features/challenge/challenge_screen.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -53,8 +57,7 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: auth),
         Provider<ApiClient>(
-          create: (_) => ApiClient(
-            http.Client(),
+          create: (_) => ApiClient.create(
             host: Env.catalogueHost,
             secureStore: secureStore,
           ),
@@ -68,15 +71,21 @@ Future<void> main() async {
                   CatalogueCache(),
                 ),
         ),
+        Provider<CollectionApiClient>(
+          create: (_) => CollectionApiClient(
+            ApiClient.create(
+              host: Env.collectionHost,
+              secureStore: secureStore,
+              onUnauthorized: auth.signOut,
+            ),
+          ),
+          dispose: (_, value) => value.client.close(),
+        ),
         Provider<DiscoveryRepository>(
-          create: (_) => Env.useFakes
+          create: (context) => Env.useFakes
               ? FakeDiscoveryRepository()
               : HttpDiscoveryRepository(
-                  ApiClient(
-                    http.Client(),
-                    host: Env.collectionHost,
-                    secureStore: secureStore,
-                  ),
+                  context.read<CollectionApiClient>().client,
                 ),
         ),
       ],
@@ -170,6 +179,18 @@ class WonderwallApp extends StatelessWidget {
         case AppRoutes.about:
           screen = const AboutScreen();
 
+        case AppRoutes.passport:
+          screen = const PassportScreen();
+
+        case AppRoutes.journal:
+          screen = const JournalScreen();
+
+        case AppRoutes.insights:
+          screen = const InsightsScreen();
+
+        case AppRoutes.challenge:
+          screen = const ChallengeScreen();
+
         default:
           screen = const HomeScreen();
       }
@@ -177,4 +198,10 @@ class WonderwallApp extends StatelessWidget {
 
     return MaterialPageRoute(settings: settings, builder: (_) => screen);
   }
+}
+
+class CollectionApiClient {
+  const CollectionApiClient(this.client);
+
+  final ApiClient client;
 }

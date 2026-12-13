@@ -86,8 +86,11 @@ class FakeCatalogueRepository implements CatalogueRepository {
 
     return CatalogueResult(
       places.where((place) {
+        final metadata = SummerPlace.find(place.title);
+
         return place.title.toLowerCase().contains(search) ||
-            place.description.toLowerCase().contains(search);
+            (metadata?.country.toLowerCase().contains(search) ?? false) ||
+            (metadata?.description.toLowerCase().contains(search) ?? false);
       }).toList(),
     );
   }

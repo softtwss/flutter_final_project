@@ -38,7 +38,7 @@ class PlaceDetailsScreen extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            expandedHeight: 400,
+            expandedHeight: 360,
             pinned: true,
             flexibleSpace: FlexibleSpaceBar(
               background: Hero(
@@ -84,7 +84,19 @@ class PlaceDetailsScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 18),
+        const Text(
+          'WONDERWALL  /  THE WORLD EDIT',
+          style: TextStyle(
+            letterSpacing: 2.5,
+            fontSize: 10,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFC69B49),
+          ),
+        ),
+        const SizedBox(height: 12),
         Text(place.title, style: Theme.of(context).textTheme.displaySmall),
+        const SizedBox(height: 16),
+        const Divider(),
         const SizedBox(height: 24),
         Text(
           place.description,
@@ -92,7 +104,8 @@ class PlaceDetailsScreen extends StatelessWidget {
         ),
         const SizedBox(height: 24),
 
-        if (metadata != null) ...[
+        if (metadata != null &&
+            metadata.description.trim() != place.description.trim()) ...[
           Card(
             color: Theme.of(context).colorScheme.primaryContainer,
             child: Padding(
@@ -107,7 +120,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'A little wonder',
+                          'Beyond the postcard',
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 8),
@@ -146,7 +159,36 @@ class PlaceDetailsScreen extends StatelessWidget {
             label: Text(saved ? 'In your collection' : 'Save to my collection'),
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: const Color(0xFF294B38),
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: const Column(
+            children: [
+              Icon(Icons.explore_outlined, color: Color(0xFFE5B76B), size: 40),
+              SizedBox(height: 12),
+              Text(
+                'Somewhere, a little magic awaits.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'PlayfairDisplay',
+                  fontSize: 23,
+                  color: Colors.white,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Keep exploring. Stay curious.',
+                style: TextStyle(color: Colors.white70),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
         const Text(
           'Article and image source: Wikipedia / Wikimedia.',
           style: TextStyle(fontSize: 12),

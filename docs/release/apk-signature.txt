@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Assiya Kengesbay, OU=KBTU, O=KBTU, L=Almaty, ST=Almaty, C=100
+V2 Signer: certificate SHA-256 digest: f51fe1f5aa5e0b619c1fbb4513d95b89f2d4f92052fb27ecd2e99d314d9e5ced
+V2 Signer: certificate SHA-1 digest: ea80356659b4b3a8469eb71d1aa4f86672288c98
+V2 Signer: certificate MD5 digest: 34fccff45d4c8a3be53fd06b052c13f4
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: cc94d83ea2396eee28b780dbc7246588c812da6a3df975c53f27bdc641eba965
+V2 Signer: public key SHA-1 digest: 74aca9896565a1eccfb4f2d6eb0cbac33d7498e5
+V2 Signer: public key MD5 digest: 6f69fe3f0913153826f874cc3eff0775

@@ -1,3 +1,5 @@
+import 'discovery_status.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_exception.dart';
@@ -32,6 +34,27 @@ class CollectionModel extends ChangeNotifier {
 
   int get planningCount =>
       _entries.where((entry) => entry.discovery.status == 'planning').length;
+
+  List<DiscoveryEntry> entriesForFilter(String filter) {
+    return List.unmodifiable(
+      entries.where((entry) {
+        return filter == 'All discoveries' ||
+            DiscoveryStatus.fromValue(entry.discovery.status).label == filter;
+      }),
+    );
+  }
+
+  List<DiscoveryEntry> get journalEntries {
+    final result =
+        entries.where((entry) {
+          return entry.discovery.notes.trim().isNotEmpty ||
+              entry.discovery.isVisited;
+        }).toList()..sort(
+          (a, b) => b.discovery.createdAt.compareTo(a.discovery.createdAt),
+        );
+
+    return List.unmodifiable(result);
+  }
 
   bool containsPlace(int placeId) {
     return _entries.any(

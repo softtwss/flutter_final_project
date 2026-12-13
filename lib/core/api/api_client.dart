@@ -12,7 +12,27 @@ import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
 class ApiClient {
-  ApiClient(this._client, {required this.host, required this.secureStore});
+  ApiClient(
+    this._client, {
+    required this.host,
+    required this.secureStore,
+    this.onUnauthorized,
+  });
+
+  factory ApiClient.create({
+    required String host,
+    required SecureStore secureStore,
+    Future<void> Function()? onUnauthorized,
+  }) {
+    return ApiClient(
+      http.Client(),
+      host: host,
+      secureStore: secureStore,
+      onUnauthorized: onUnauthorized,
+    );
+  }
+
+  final Future<void> Function()? onUnauthorized;
 
   final http.Client _client;
   final String host;
@@ -80,6 +100,10 @@ class ApiClient {
           '${stopwatch.elapsedMilliseconds}ms',
           name: 'api',
         );
+      }
+
+      if (response.statusCode == 401 && host == Env.collectionHost) {
+        await onUnauthorized?.call();
       }
 
       _checkStatus(response.statusCode);

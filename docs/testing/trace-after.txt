@@ -1,0 +1,4 @@
+00:00 +0: loading /Users/asiyakenesbay/Desktop/wonderwall/test/debugging/trace_demo_test.dart
+00:00 +0: Empty discovery list is handled safely
+00:00 +1: Non-empty discovery list returns first element
+00:00 +2: All tests passed!

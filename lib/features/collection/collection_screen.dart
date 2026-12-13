@@ -37,10 +37,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
     final preferred = context.watch<SettingsModel>().defaultFilter;
     final filter = _filter ?? preferred;
 
-    final entries = model.entries.where((entry) {
-      return filter == 'All discoveries' ||
-          DiscoveryStatus.fromValue(entry.discovery.status).label == filter;
-    }).toList();
+    final entries = model.entriesForFilter(filter);
 
     return SafeArea(
       child: Padding(

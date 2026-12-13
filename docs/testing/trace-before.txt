@@ -1,0 +1,12 @@
+00:00 +0: loading /Users/asiyakenesbay/Desktop/wonderwall/test/debugging/trace_demo_test.dart
+00:00 +0: Empty discovery list is handled safely
+00:00 +0 -1: Empty discovery list is handled safely [E]
+  RangeError (length): Invalid value: Valid value range is empty: 0
+  dart:core                                 List.[]
+  test/debugging/trace_demo_test.dart 4:21  firstDiscovery
+  test/debugging/trace_demo_test.dart 9:12  main.<fn>
+  
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/asiyakenesbay/Desktop/wonderwall/test/debugging/trace_demo_test.dart: Empty discovery list is handled safely

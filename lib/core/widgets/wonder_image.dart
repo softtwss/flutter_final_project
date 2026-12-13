@@ -13,6 +13,16 @@ class WonderImage extends StatelessWidget {
   final BoxFit fit;
 
   static const summerAssets = {
+    "calanque d'en-vau": 'summer_09',
+    "calanque d'en vau": 'summer_09',
+    "calanque d’en-vau": 'summer_09',
+    "kelingking beach": 'summer_13',
+    "pink beach (komodo)": 'summer_14',
+    "benagil cave": 'summer_15',
+    "sete cidades": 'summer_24',
+    "kolsai lakes": 'summer_28',
+    "tumpak sewu": 'summer_29',
+    "my son": 'summer_46',
     "flores island (azores)": 'summer_00',
     "raja ampat islands": 'summer_01',
     "socotra": 'summer_02',

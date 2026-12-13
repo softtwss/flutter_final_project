@@ -31,26 +31,57 @@ class HttpCatalogueRepository implements CatalogueRepository {
     'redirects': '1',
   };
 
+  List<Place> _filterPlaces(List<Place> items, String search) {
+    final query = search.trim().toLowerCase();
+
+    if (query.isEmpty) return items;
+
+    return items.where((place) {
+      final metadata = SummerPlace.find(place.title);
+
+      return place.title.toLowerCase().contains(query) ||
+          (metadata?.country.toLowerCase().contains(query) ?? false) ||
+          (metadata?.description.toLowerCase().contains(query) ?? false);
+    }).toList();
+  }
+
+  List<Place>? _sessionCatalogue;
+  Future<CatalogueResult>? _pendingCatalogue;
+  bool _sessionFromCache = false;
+
   @override
   Future<CatalogueResult> getAll({String query = ''}) async {
-    final search = query.trim();
-    final cacheKey = search.isEmpty ? 'featured' : 'search_$search';
+    final session = _sessionCatalogue;
+    if (session != null && query.trim().isNotEmpty) {
+      return CatalogueResult(
+        _filterPlaces(session, query),
+        fromCache: _sessionFromCache,
+      );
+    }
+
+    final pending = _pendingCatalogue ??= _loadCatalogue();
 
     try {
-      final items = search.isEmpty
-          ? await _loadSummerPlaces()
-          : _parsePages(
-              await _api.get(
-                Env.cataloguePath,
-                query: {
-                  ..._baseQuery,
-                  'generator': 'search',
-                  'gsrsearch': search,
-                  'gsrlimit': '20',
-                  'gsrnamespace': '0',
-                },
-              ),
-            );
+      final result = await pending;
+      return CatalogueResult(
+        _filterPlaces(result.items, query),
+        fromCache: result.fromCache,
+      );
+    } finally {
+      if (identical(_pendingCatalogue, pending)) {
+        _pendingCatalogue = null;
+      }
+    }
+  }
+
+  Future<CatalogueResult> _loadCatalogue() async {
+    const cacheKey = 'featured';
+
+    try {
+      final items = await _loadSummerPlaces();
+
+      _sessionCatalogue = items;
+      _sessionFromCache = false;
 
       try {
         await _cache.save(
@@ -68,22 +99,35 @@ class HttpCatalogueRepository implements CatalogueRepository {
       }
 
       return CatalogueResult(items);
-    } on NoConnectionException {
+    } on ApiException catch (error) {
+      final canUseCache =
+          error is NoConnectionException ||
+          (error is ClientException && error.statusCode == 429);
+
+      if (!canUseCache) rethrow;
+
+      final session = _sessionCatalogue;
+
+      if (session != null && session.isNotEmpty) {
+        _sessionFromCache = true;
+        return CatalogueResult(session, fromCache: true);
+      }
+
       try {
         final cached = await _cache.read(cacheKey);
 
-        if (cached != null) {
-          return CatalogueResult(
-            cached.map(Place.fromJson).toList(),
-            fromCache: true,
-          );
+        if (cached != null && cached.isNotEmpty) {
+          final items = cached.map(Place.fromJson).toList();
+          _sessionCatalogue = items;
+          _sessionFromCache = true;
+          return CatalogueResult(items, fromCache: true);
         }
       } on FileSystemException {
-        throw const NoConnectionException();
+        throw error;
       } on FormatException {
-        throw const NoConnectionException();
+        throw error;
       } on TypeError {
-        throw const NoConnectionException();
+        throw error;
       }
 
       rethrow;
@@ -92,6 +136,14 @@ class HttpCatalogueRepository implements CatalogueRepository {
 
   @override
   Future<Place> getById(int id) async {
+    final session = _sessionCatalogue;
+
+    if (session != null) {
+      for (final place in session) {
+        if (place.id == id) return place;
+      }
+    }
+
     final result = await _api.get(
       Env.cataloguePath,
       query: {..._baseQuery, 'pageids': id.toString()},
@@ -124,6 +176,10 @@ class HttpCatalogueRepository implements CatalogueRepository {
       );
 
       items.addAll(_parsePages(result));
+
+      if (i + 10 < titles.length) {
+        await Future<void>.delayed(const Duration(milliseconds: 800));
+      }
     }
 
     return items;

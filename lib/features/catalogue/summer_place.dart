@@ -72,10 +72,10 @@ class SummerPlace {
       "Crystal-clear Mediterranean waters beneath limestone cliffs.",
     ),
     SummerPlace(
-      "Giola",
-      "Greece",
+      "Calanque d'En-Vau",
+      "France",
       "Secret Shores",
-      "A natural rock pool beside the Aegean Sea.",
+      "A hidden Mediterranean cove with turquoise waters, white limestone cliffs and fragrant pine forests.",
     ),
     SummerPlace(
       "Navagio Beach",

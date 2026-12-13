@@ -10,6 +10,8 @@ String apiErrorMessage(ApiException error) {
     ServerException(:final statusCode) =>
       'Server error ($statusCode). Please try again.',
     BadResponseException() => 'Something went wrong while loading data.',
+    ClientException(statusCode: 429) =>
+      'Too many requests. Please wait a moment and try again.',
     ClientException(:final statusCode) =>
       'Request failed ($statusCode). Please try again.',
   };

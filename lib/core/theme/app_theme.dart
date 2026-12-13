@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 abstract final class AppTheme {
   static const forest = Color(0xFF294B38);
@@ -41,31 +40,37 @@ abstract final class AppTheme {
 
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);
 
-    final body = GoogleFonts.manropeTextTheme(base.textTheme);
+    final body = base.textTheme.apply(fontFamily: 'Manrope');
 
     final typography = body.copyWith(
-      displayLarge: GoogleFonts.playfairDisplay(
+      displayLarge: TextStyle(
+        fontFamily: 'PlayfairDisplay',
         fontSize: 52,
         color: scheme.onSurface,
       ),
-      displayMedium: GoogleFonts.playfairDisplay(
+      displayMedium: TextStyle(
+        fontFamily: 'PlayfairDisplay',
         fontSize: 42,
         color: scheme.onSurface,
       ),
-      displaySmall: GoogleFonts.playfairDisplay(
+      displaySmall: TextStyle(
+        fontFamily: 'PlayfairDisplay',
         fontSize: 36,
         color: scheme.onSurface,
       ),
-      headlineMedium: GoogleFonts.playfairDisplay(
+      headlineMedium: TextStyle(
+        fontFamily: 'PlayfairDisplay',
         fontSize: 30,
         fontWeight: FontWeight.w500,
         color: scheme.onSurface,
       ),
-      headlineSmall: GoogleFonts.playfairDisplay(
+      headlineSmall: TextStyle(
+        fontFamily: 'PlayfairDisplay',
         fontSize: 25,
         color: scheme.onSurface,
       ),
-      titleLarge: GoogleFonts.playfairDisplay(
+      titleLarge: TextStyle(
+        fontFamily: 'PlayfairDisplay',
         fontSize: 23,
         fontWeight: FontWeight.w600,
         color: scheme.onSurface,

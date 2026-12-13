@@ -75,6 +75,35 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.auto_stories_outlined),
+              title: const Text('Travel Journal'),
+              subtitle: const Text('Your stories and memories'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.journal),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.insights_outlined),
+              title: const Text('Explorer Insights'),
+              subtitle: const Text('Your world in numbers'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.insights),
+            ),
+          ),
+
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.public),
+              title: const Text('Explorer Passport'),
+              subtitle: const Text('Your adventures and achievements'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.passport),
+            ),
+          ),
+
           ListTile(
             leading: const Icon(Icons.settings_outlined),
             title: const Text('Settings'),
